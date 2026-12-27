@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "profile": "its-my-job",
+  "principle": "least-privilege",
+  "required": [
+    {
+      "name": "github",
+      "defaultMode": "read",
+      "writesRequireApproval": true
+    },
+    {
+      "name": "linear",
+      "defaultMode": "read",
+      "writesRequireApproval": true
+    },
+    {
+      "name": "figma_desktop",
+      "defaultMode": "read",
+      "writesRequireApproval": true
+    }
+  ],
+  "optional": [
+    {
+      "name": "notion",
+      "condition": "Notion is declared as a project source"
+    },
+    {
+      "name": "docker_gateway",
+      "condition": "Local infrastructure is being started or inspected"
+    },
+    {
+      "name": "vercel",
+      "condition": "A deployment task is explicitly requested"
+    }
+  ],
+  "disabledByDefault": [
+    "supabase",
+    "n8n",
+    "blender",
+    "unreal-engine"
+  ],
+  "nativeCapabilities": [
+    "terminal",
+    "filesystem-within-project",
+    "web-search",
+    "browser-for-ui-qa"
+  ],
+  "forbiddenData": [
+    "api-keys",
+    "candidate-resumes",
+    "candidate-letters",
+    "interview-audio",
+    "interview-transcripts",
+    "production-personal-data"
+  ]
+}

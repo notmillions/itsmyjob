@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "name": "its-my-job-code-factory-hermes-v1",
+  "project": "It's my Job",
+  "purpose": "Bootstrap Hermes and the Web/Desktop project foundation without implementing product features",
+  "hermes": {
+    "minimumObservedVersion": "0.19.0",
+    "profile": "its-my-job",
+    "profileMustBeIsolated": true,
+    "secretsLocation": "~/.hermes/.env"
+  },
+  "entrypoints": {
+    "human": "PACK_INDEX.md",
+    "agent": "AGENTS.md",
+    "projectContext": "docs/PROJECT_CONTEXT.md",
+    "hermesBootstrap": "prompts/BOOTSTRAP_HERMES.md",
+    "projectSetup": "prompts/MASTER_PROMPT_SETUP.md",
+    "sessionStart": "prompts/SESSION_START.md",
+    "setupAudit": "prompts/SETUP_AUDIT.md"
+  },
+  "policy": {
+    "projectRules": ".hermes/RULES.md",
+    "decisions": ".hermes/DECISIONS.md",
+    "security": ".hermes/SECURITY.md",
+    "mcp": ".hermes/MCP_POLICY.md",
+    "commands": ".hermes/COMMANDS.md",
+    "profileSetup": ".hermes/PROFILE_SETUP.md",
+    "mcpSelection": "mcp/mcp-selection.json"
+  },
+  "scope": {
+    "includes": [
+      "project doctrine",
+      "Hermes profile setup",
+      "MCP policy",
+      "monorepo bootstrap prompt",
+      "setup QA"
+    ],
+    "excludes": [
+      "business feature implementation",
+      "product agent allocation",
+      "production deployment",
+      "silent software installation",
+      "secrets"
+    ]
+  }
+}

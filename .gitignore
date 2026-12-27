@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env*
+*.db*
+*.tsbuildinfo
+.DS_Store
+Sources locales/
+*.tsv

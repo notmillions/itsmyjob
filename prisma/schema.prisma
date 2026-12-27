@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  fullName           String
+  targetRole         String?
+  city               String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  resumes            Resume[]
+  applications       Application[]
+  generatedDocuments GeneratedDocument[]
+  matchAnalyses      MatchAnalysis[]
+}
+
+model Resume {
+  id           String          @id @default(cuid())
+  userId       String
+  title        String
+  sourceType   String
+  rawText      String
+  parsedJson   String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications Application[]
+  matches      MatchAnalysis[]
+}
+
+model JobOffer {
+  id             String          @id @default(cuid())
+  externalId     String?
+  company        String
+  title          String
+  location       String?
+  sourceUrl      String?
+  description    String
+  normalizedJson String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  applications   Application[]
+  matches        MatchAnalysis[]
+}
+
+model Application {
+  id             String              @id @default(cuid())
+  userId         String
+  resumeId       String?
+  jobOfferId     String
+  status         String              @default("DRAFT")
+  appliedAt      DateTime?
+  followUpAt     DateTime?
+  notes          String?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resume         Resume?             @relation(fields: [resumeId], references: [id], onDelete: SetNull)
+  jobOffer       JobOffer            @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+  events         ApplicationEvent[]
+}
+
+model ApplicationEvent {
+  id            String       @id @default(cuid())
+  applicationId String
+  eventType     String
+  label         String
+  occurredAt    DateTime
+  details       String?
+  createdAt     DateTime     @default(now())
+  application   Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+}
+
+model GeneratedDocument {
+  id          String   @id @default(cuid())
+  userId      String
+  kind        String
+  title       String
+  content     String
+  metadata    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model MatchAnalysis {
+  id          String   @id @default(cuid())
+  userId      String
+  resumeId    String
+  jobOfferId  String
+  score       Int
+  summary     String
+  strengths   String
+  gaps        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  resume      Resume   @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  jobOffer    JobOffer @relation(fields: [jobOfferId], references: [id], onDelete: Cascade)
+}
